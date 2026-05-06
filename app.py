@@ -8,12 +8,17 @@ def findCheapestPrice(n, flights, src, dst, k):
     prices[src] = 0
 
     for _ in range(k + 1):
+
         temp = prices[:]
+
         for u, v, w in flights:
+
             if prices[u] == float("inf"):
                 continue
+
             if prices[u] + w < temp[v]:
                 temp[v] = prices[u] + w
+
         prices = temp
 
     return -1 if prices[dst] == float("inf") else prices[dst]
